@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   התבנית שממנה נוצרה assets/og-image.png (תמונת השיתוף בפייסבוק ובוואטסאפ).
-  כשהכותרת או שורת ההסבר בדף משתנות, מעדכנים כאן ומייצאים מחדש: צילום מסך של הדף הזה בדפדפן, בגודל חלון 1200 על 630 בדיוק, ושמירה במקום assets/og-image.png.
+  הטקסטים נקראים מ-content.js. כשהכותרת או שורת ההסבר משתנות שם, מייצאים מחדש: צילום מסך של הדף הזה בדפדפן, בגודל חלון 1200 על 630 בדיוק, ושמירה במקום assets/og-image.png.
   פייסבוק שומר את התמונה לפי הכתובת שלה, אז אחרי החלפה צריך להריץ את הקישור שוב בכלי Sharing Debugger של פייסבוק.
 -->
 <html lang="he" dir="rtl">
@@ -25,11 +25,19 @@ p{margin:0;font-size:31px;line-height:1.45;color:#3a5266;max-width:25ch}
 <body>
 <div class="wrap">
   <div class="text">
-    <h1><span>אתם מבקשים —</span><span style="color:#246c9c">אנחנו בונים לכם</span></h1>
+    <h1><span id="line1"></span><span id="line2" style="color:#246c9c"></span></h1>
     <div class="bar"></div>
-    <p>מערכות, אוטומציות ואתרים לעסקים קטנים, בנויים בדיוק לפי איך שהעסק שלכם עובד.</p>
+    <p id="sub"></p>
   </div>
   <div class="logo"><img src="../assets/logo.png" alt=""></div>
 </div>
+<script src="../content.js"></script>
+<script>
+  // הטקסטים מגיעים מ-content.js, כמו בדף ובסרטון.
+  var hero = window.SITE_CONTENT.hero;
+  document.getElementById('line1').textContent = hero.line1;
+  document.getElementById('line2').textContent = hero.line2;
+  document.getElementById('sub').textContent = hero.sub;
+</script>
 </body>
 </html>
